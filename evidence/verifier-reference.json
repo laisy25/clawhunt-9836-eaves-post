@@ -1,0 +1,318 @@
+{
+  "task": "ClawHunt #9836 — EAVES POST platformer Visual Coding benchmark",
+  "label": "solution",
+  "submission": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-9836\\solution",
+  "score": 100,
+  "max_score": 100,
+  "percent": 100.0,
+  "resolved": true,
+  "status": "resolved",
+  "gate_failures": [],
+  "blocking_failures": [],
+  "failed_checks": [],
+  "seconds": 28.4,
+  "groups": {
+    "合规": {
+      "score": 14,
+      "max": 14,
+      "failed": []
+    },
+    "功能": {
+      "score": 53,
+      "max": 53,
+      "failed": []
+    },
+    "定量": {
+      "score": 16,
+      "max": 16,
+      "failed": []
+    },
+    "视觉": {
+      "score": 17,
+      "max": 17,
+      "failed": []
+    }
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "group": "合规",
+      "title": "交付物与数据原样",
+      "weight": 3,
+      "blocking": true,
+      "pass": true,
+      "detail": "index + 3 modules + css + 2 data files + tokens; data matches materials (33 files)",
+      "seconds": 0.01
+    },
+    {
+      "id": "A2",
+      "group": "合规",
+      "title": "干净启动 / 零外网",
+      "weight": 3,
+      "blocking": true,
+      "pass": true,
+      "detail": "idle READY, 0 errors, 8 same-origin requests, no external URLs",
+      "seconds": 0.46
+    },
+    {
+      "id": "A3",
+      "group": "功能",
+      "title": "testid 清单与桌面可见性",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "30 unique testids; 25 desktop-visible; touch+toast hidden",
+      "seconds": 0.24
+    },
+    {
+      "id": "A4",
+      "group": "功能",
+      "title": "快照契约 + tokens 注入",
+      "weight": 4,
+      "blocking": false,
+      "pass": true,
+      "detail": "30 snapshot fields + 20 --c-* tokens match",
+      "seconds": 0.22
+    },
+    {
+      "id": "B1",
+      "group": "功能",
+      "title": "移动 / 跳跃 / 可变跳 / 土狼 / 缓冲 / 单向",
+      "weight": 4,
+      "blocking": false,
+      "pass": true,
+      "detail": "run/jump/tap/cut/coyote 6/jump-buffer 5/one-way: all exact (rise full 41.3px, tap 11.4px)",
+      "seconds": 1.74
+    },
+    {
+      "id": "B2",
+      "group": "功能",
+      "title": "碰撞与物理不变量（全流程）",
+      "weight": 5,
+      "blocking": true,
+      "pass": true,
+      "detail": "1086 ticks full run: 0 violations (max |vx|=132.0, max |vy|=430.0, 413 grounded ticks)",
+      "seconds": 0.63
+    },
+    {
+      "id": "B3",
+      "group": "功能",
+      "title": "弹簧跳板",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "spring vy=-430, rise=99.2px, lands on p3; pad triggered by running",
+      "seconds": 0.56
+    },
+    {
+      "id": "B4",
+      "group": "功能",
+      "title": "移动平台与携带",
+      "weight": 4,
+      "blocking": false,
+      "pass": true,
+      "detail": "m1 carries player 150->202->190.4->150 on schedule; jump off at tick 51",
+      "seconds": 0.3
+    },
+    {
+      "id": "B5",
+      "group": "功能",
+      "title": "松瓦开裂 / 复位 / 重生重置",
+      "weight": 4,
+      "blocking": true,
+      "pass": true,
+      "detail": "break on tick 24, restore on tick 204, respawn resets the tile",
+      "seconds": 0.72
+    },
+    {
+      "id": "B6",
+      "group": "功能",
+      "title": "信件 / 检查点 / 得分 / BEST",
+      "weight": 4,
+      "blocking": true,
+      "pass": true,
+      "detail": "letters +100 unique/sorted, 3-letter count, checkpoint once, best monotonic (600)",
+      "seconds": 0.35
+    },
+    {
+      "id": "B7",
+      "group": "功能",
+      "title": "受伤 / 重生 / 无敌帧 / 结束",
+      "weight": 5,
+      "blocking": true,
+      "pass": true,
+      "detail": "fall/crow respawn, invuln 10->tick11/45 budget, gameover on last heart (both causes), restart keeps best",
+      "seconds": 0.35
+    },
+    {
+      "id": "B8",
+      "group": "功能",
+      "title": "过关 / 奖励 / 连关 / 胜利",
+      "weight": 5,
+      "blocking": true,
+      "pass": true,
+      "detail": "partial/perfect bonus, 90-tick intermission, skip, victory@96 (score 3300 / 766 ticks), full run 1086 ticks / 3300 / 816",
+      "seconds": 0.77
+    },
+    {
+      "id": "B9",
+      "group": "功能",
+      "title": "暂停 / 重开 / 输入守卫",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "idle guards, pause freeze/resume, start/jump resume, restart resets (best kept)",
+      "seconds": 0.36
+    },
+    {
+      "id": "B10",
+      "group": "定量",
+      "title": "独立 oracle 账本 + 确定性",
+      "weight": 5,
+      "blocking": true,
+      "pass": true,
+      "detail": "oracle: 10 scenarios / 49 events, 0 differences; 2 pages identical; restart replay identical (231 ticks)",
+      "seconds": 1.96
+    },
+    {
+      "id": "C1",
+      "group": "定量",
+      "title": "换 config：规则与物理跟随",
+      "weight": 4,
+      "blocking": false,
+      "pass": true,
+      "detail": "alt config applied: hearts 2, run 150, jump +61px, spring +140px, scores 250/700/450, intermission 30, crumble 12/60, invuln 20, toast 40, coyote 3, buffer 2",
+      "seconds": 2.22
+    },
+    {
+      "id": "C2",
+      "group": "定量",
+      "title": "换布局 + tokens：位置与配色跟随",
+      "weight": 4,
+      "blocking": false,
+      "pass": true,
+      "detail": "alt layout+tokens: all 12 moved samples render at new positions and old spots are clean; alt collect/land/clear work",
+      "seconds": 0.34
+    },
+    {
+      "id": "D1",
+      "group": "功能",
+      "title": "HUD / 遮罩 / toast / 进度同步",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "idle/playing/paused/levelclear/gameover/victory: HUD, overlay copy, meter, tracker, level list and toast match snapshots",
+      "seconds": 0.78
+    },
+    {
+      "id": "D2",
+      "group": "功能",
+      "title": "键盘操作",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "Enter/Space/ArrowLeft/A/ArrowRight/D/P/Escape/R/M all wired to the documented actions",
+      "seconds": 0.41
+    },
+    {
+      "id": "D3",
+      "group": "功能",
+      "title": "按钮、音效持久化与触屏",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "btn-start/pause/restart/sound + sound persistence; mobile touch left/right/jump and idle start",
+      "seconds": 1.22
+    },
+    {
+      "id": "D4",
+      "group": "视觉",
+      "title": "桌面 / 移动端响应式布局",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "desktop 1280x720 no overflow, board 822x462 16:9, rail/sidebar in place; mobile 390x844 no overflow, board 368px, touch controls at y=372-428",
+      "seconds": 0.45
+    },
+    {
+      "id": "E1",
+      "group": "视觉",
+      "title": "语义配色（画布采样）",
+      "weight": 6,
+      "blocking": true,
+      "pass": true,
+      "detail": "palette: dark sky, amber roofs, lime springs, danger crumbles, coral postboxes, violet crow, rose awning, teal courier/moving platform, paper letters, gold lit checkpoints",
+      "seconds": 0.3
+    },
+    {
+      "id": "E2",
+      "group": "视觉",
+      "title": "状态变化渲染",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "collected letters vanish, lamp lights, cracked/broken tile states, moving platform & player track the snapshot",
+      "seconds": 0.31
+    },
+    {
+      "id": "E3",
+      "group": "视觉",
+      "title": "渲染确定性 + 参考图资产",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "two fresh pages byte-identical (0 px, delta 0); 6 reference images + SHA256SUMS verified",
+      "seconds": 1.77
+    },
+    {
+      "id": "E4",
+      "group": "视觉",
+      "title": "对比度 + 减弱动效 + ARIA/焦点",
+      "weight": 2,
+      "blocking": false,
+      "pass": true,
+      "detail": "contrast: all key tokens >=4.5 on panel, text >=7 on ink, computed HUD/body/detail pass; reduced-motion + ARIA + keyboard focus verified",
+      "seconds": 0.35
+    },
+    {
+      "id": "F1",
+      "group": "定量",
+      "title": "BEST 与音效持久化",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "best 3300 + sound off survive reload, low-score clear and restart keep best",
+      "seconds": 0.78
+    },
+    {
+      "id": "F2",
+      "group": "合规",
+      "title": "来源 / 授权 / 指纹 / 去重",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "licences MIT + CC BY 4.0 + training/eval/rewrite clause; identify 0e65d0c9a58b…; no external URLs/Math.random; 0 identical hashes vs 41 siblings",
+      "seconds": 8.31
+    },
+    {
+      "id": "F3",
+      "group": "合规",
+      "title": "四部分 + rubric/闸门 + 数据自洽",
+      "weight": 3,
+      "blocking": false,
+      "pass": true,
+      "detail": "four parts + 3 rounds + 28-row rubric (100 pts, 9 gates) + data integrity (3 roofs / 9 letters / feature sets / reachability)",
+      "seconds": 0.0
+    },
+    {
+      "id": "F4",
+      "group": "合规",
+      "title": "证据包",
+      "weight": 2,
+      "blocking": false,
+      "pass": true,
+      "detail": "evidence: tests.txt (80 passed), 10/10 mutants, 0 duplicates, Chromium+Firefox PASS, 6 screenshots, 66 hashes, verifier verdict 98/100 (F4 settling on next run)",
+      "seconds": 0.03
+    }
+  ]
+}

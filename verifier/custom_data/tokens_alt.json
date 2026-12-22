@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "name": "dusk-rain-alt",
+  "font": "\"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+  "fontMono": "\"Cascadia Mono\", \"SFMono-Regular\", Consolas, \"Liberation Mono\", monospace",
+  "radius": { "sm": 6, "md": 10, "lg": 16, "pill": 999 },
+  "color": {
+    "ink": "#150F26",
+    "night": "#241A3E",
+    "panel": "#2A2045",
+    "panelAlt": "#352952",
+    "surface": "#403160",
+    "line": "#5B4A85",
+    "lineBright": "#8A71B8",
+    "text": "#FFF3E0",
+    "muted": "#D6C6E6",
+    "amber": "#FFB24C",
+    "amberBright": "#FFE0A0",
+    "coral": "#FF8A66",
+    "rose": "#FF6A9E",
+    "teal": "#35E0F0",
+    "tealDim": "#2B9A96",
+    "lime": "#C9F27A",
+    "violet": "#B9A0FF",
+    "paper": "#FFF6E4",
+    "danger": "#FF4D62",
+    "gold": "#FFD166"
+  }
+}

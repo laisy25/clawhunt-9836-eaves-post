@@ -1,0 +1,13 @@
+  ref-01-idle.png   306103 bytes  sha256=a87b3dc7909d283b…  {"phase": "idle", "score": 0, "best": 0, "levelId": "tile-lane", "timeTicks": 0, "letters": [], "hearts": 3}
+  ref-02-playing.png   259748 bytes  sha256=0b69f5b1635c0e93…  {"phase": "playing", "score": 300, "best": 300, "levelId": "tile-lane", "timeTicks": 118, "letters": ["L1", "L2"], "hearts": 3}
+  ref-03-spring.png   281124 bytes  sha256=46eb52f21a64228a…  {"phase": "playing", "score": 100, "best": 100, "levelId": "awning-row", "timeTicks": 86, "letters": ["L1"], "hearts": 3}
+  ref-04-levelclear.png   323694 bytes  sha256=649b8cd35df949a8…  {"phase": "levelclear", "score": 1600, "best": 1600, "levelId": "awning-row", "timeTicks": 253, "letters": ["L1", "L2", "L3"], "hearts": 3}
+  ref-05-victory.png   320098 bytes  sha256=0887548e526a1d8a…  {"phase": "victory", "score": 3300, "best": 3300, "levelId": "clock-roof", "timeTicks": 366, "letters": ["L1", "L2", "L3"], "hearts": 3}
+  ref-06-mobile.png   274047 bytes  sha256=5aa2f49aefb31fe9…  {"phase": "playing", "score": 100, "best": 100, "levelId": "awning-row", "timeTicks": 86, "letters": ["L1"], "hearts": 3}
+  OK   ref-01-idle.png  sha256=a87b3dc7909d283b…  (byte-identical)
+  OK   ref-02-playing.png  sha256=0b69f5b1635c0e93…  expected 25d7a3af385e93dd…  (tolerance: 50 px, max delta 7)
+  OK   ref-03-spring.png  sha256=46eb52f21a64228a…  (byte-identical)
+  OK   ref-04-levelclear.png  sha256=649b8cd35df949a8…  expected 99adfc93795971fa…  (tolerance: 25 px, max delta 7)
+  OK   ref-05-victory.png  sha256=0887548e526a1d8a…  expected 047fae787a58ee42…  (tolerance: 25 px, max delta 7)
+  OK   ref-06-mobile.png  sha256=5aa2f49aefb31fe9…  (byte-identical)
+RESULT: reproducible (byte-identical or within antialiasing tolerance)

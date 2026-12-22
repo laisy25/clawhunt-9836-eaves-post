@@ -1,0 +1,51 @@
+EAVES POST cross-package duplicate check (ClawHunt #9836)
+package: clawhunt-9836  content files: 47
+siblings checked: clawhunt-10014, clawhunt-10047, clawhunt-10718, clawhunt-10852, clawhunt-10964, clawhunt-11223, clawhunt-11272, clawhunt-11300, clawhunt-11345, clawhunt-11679, clawhunt-12274, clawhunt-12275, clawhunt-12277, clawhunt-12278, clawhunt-12309, clawhunt-12870, clawhunt-22411, clawhunt-22429, clawhunt-22510, clawhunt-22519, clawhunt-22800, clawhunt-22836, clawhunt-22908, clawhunt-22980, clawhunt-23040, clawhunt-23080, clawhunt-23100, clawhunt-23266, clawhunt-2630, clawhunt-2816, clawhunt-8246, clawhunt-8247, clawhunt-8248, clawhunt-8249, clawhunt-8250, clawhunt-8251, clawhunt-8252, clawhunt-8253, clawhunt-8254, clawhunt-8255, clawhunt-8439
+
+- clawhunt-10014: 43 content files; identical content hashes: 0
+- clawhunt-10047: 37 content files; identical content hashes: 0
+- clawhunt-10718: 12 content files; identical content hashes: 0
+- clawhunt-10852: 15 content files; identical content hashes: 0
+- clawhunt-10964: 13 content files; identical content hashes: 0
+- clawhunt-11223: 9 content files; identical content hashes: 0
+- clawhunt-11272: 18 content files; identical content hashes: 0
+- clawhunt-11300: 42 content files; identical content hashes: 0
+- clawhunt-11345: 9 content files; identical content hashes: 0
+- clawhunt-11679: 23 content files; identical content hashes: 0
+- clawhunt-12274: 23 content files; identical content hashes: 0
+- clawhunt-12275: 22 content files; identical content hashes: 0
+- clawhunt-12277: 22 content files; identical content hashes: 0
+- clawhunt-12278: 22 content files; identical content hashes: 0
+- clawhunt-12309: 21 content files; identical content hashes: 0
+- clawhunt-12870: 31 content files; identical content hashes: 0
+- clawhunt-22411: 120 content files; identical content hashes: 0
+- clawhunt-22429: 87 content files; identical content hashes: 0
+- clawhunt-22510: 602 content files; identical content hashes: 0
+- clawhunt-22519: 169 content files; identical content hashes: 0
+- clawhunt-22800: 57 content files; identical content hashes: 0
+- clawhunt-22836: 104 content files; identical content hashes: 0
+- clawhunt-22908: 78 content files; identical content hashes: 0
+- clawhunt-22980: 82 content files; identical content hashes: 0
+- clawhunt-23040: 118 content files; identical content hashes: 0
+- clawhunt-23080: 83 content files; identical content hashes: 0
+- clawhunt-23100: 46 content files; identical content hashes: 0
+- clawhunt-23266: 46 content files; identical content hashes: 0
+- clawhunt-2630: 13 content files; identical content hashes: 0
+- clawhunt-2816: 40 content files; identical content hashes: 0
+- clawhunt-8246: 106 content files; identical content hashes: 0
+- clawhunt-8247: 67 content files; identical content hashes: 0
+- clawhunt-8248: 96 content files; identical content hashes: 0
+- clawhunt-8249: 108 content files; identical content hashes: 0
+- clawhunt-8250: 63 content files; identical content hashes: 0
+- clawhunt-8251: 99 content files; identical content hashes: 0
+- clawhunt-8252: 393 content files; identical content hashes: 0
+- clawhunt-8253: 100 content files; identical content hashes: 0
+- clawhunt-8254: 167 content files; identical content hashes: 0
+- clawhunt-8255: 200 content files; identical content hashes: 0
+- clawhunt-8439: 64 content files; identical content hashes: 0
+
+identical content files: 0
+
+Compared extensions: .css, .html, .ini, .js, .json, .md, .mjs, .png, .py, .svg, .txt, .yaml, .yml
+Excluded: LICENSE*, .gitignore, .gitattributes, pytest.ini, requirements.txt, package*.json, evidence/**, materials/reference/**, caches, files < 40 bytes.
+Conclusion: 0 identical content files means this package shares no data/code/text/image content with the sibling deliveries.

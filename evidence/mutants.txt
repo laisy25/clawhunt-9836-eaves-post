@@ -1,0 +1,24 @@
+EAVES POST mutation check — 10/10 captured
+
+M01  B6   CAPTURED  letter score off by one (+101 instead of +100)
+      detail: letter score/best: got (101, 101), expected (100, 100)
+M02  B1   CAPTURED  jump press never fills the buffer (jump edge broken)
+      detail: jump event on the first tick: got ['scenario'], expected ['scenario', 'jump']
+M03  B3   CAPTURED  spring bounce only 85% of springVel
+      detail: bounce state: got (-365.5, 207, False), expected (-430, 207, False)
+M04  B4   CAPTURED  moving platform no longer carries the player
+      detail: still carried at tick 90: got 'p1', expected 'm1'
+M05  B5   CAPTURED  crumble tile breaks one tick late
+      detail: breaks on tick 24: got ('cracking', 24, 0), expected ('broken', 0, 180)
+M06  B5   CAPTURED  hurt/respawn no longer resets broken crumble tiles
+      detail: crumble resets on respawn: got ('broken', 120), expected ('intact', 0)
+M07  B7   CAPTURED  invulnerability budget ignored for crow hits
+      detail: 10 invulnerable ticks honoured
+M08  B8   CAPTURED  perfect-delivery bonus never awarded
+      detail: perfect clear payload: got (True, 500, 0, 500, 800, 800), expected (True, 500, 300, 800, 1100, 1100)
+M09  C1   CAPTURED  maxRun hardcoded to 132 instead of reading config (C1 alt = 150)
+      detail: maxRun=150: got 132, expected 150.0
+M10  C2   CAPTURED  moving platform always drawn at its base position (ignores layout/tick)
+      detail: alt m1 at tick 90 (188,222): got 'dark', expected 'teal'
+
+A mutant is captured when only its expected check fails (exit code != 0).

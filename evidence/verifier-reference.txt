@@ -1,0 +1,59 @@
+EAVES POST verifier — reference solution (ClawHunt #9836)
+score: 100/100  status: resolved  gate failures: none  failed: none  (28.4s)
+
+[PASS] A1  合规 w=3 (gate)  交付物与数据原样
+       index + 3 modules + css + 2 data files + tokens; data matches materials (33 files)
+[PASS] A2  合规 w=3 (gate)  干净启动 / 零外网
+       idle READY, 0 errors, 8 same-origin requests, no external URLs
+[PASS] A3  功能 w=3 (item)  testid 清单与桌面可见性
+       30 unique testids; 25 desktop-visible; touch+toast hidden
+[PASS] A4  功能 w=4 (item)  快照契约 + tokens 注入
+       30 snapshot fields + 20 --c-* tokens match
+[PASS] B1  功能 w=4 (item)  移动 / 跳跃 / 可变跳 / 土狼 / 缓冲 / 单向
+       run/jump/tap/cut/coyote 6/jump-buffer 5/one-way: all exact (rise full 41.3px, tap 11.4px)
+[PASS] B2  功能 w=5 (gate)  碰撞与物理不变量（全流程）
+       1086 ticks full run: 0 violations (max |vx|=132.0, max |vy|=430.0, 413 grounded ticks)
+[PASS] B3  功能 w=3 (item)  弹簧跳板
+       spring vy=-430, rise=99.2px, lands on p3; pad triggered by running
+[PASS] B4  功能 w=4 (item)  移动平台与携带
+       m1 carries player 150->202->190.4->150 on schedule; jump off at tick 51
+[PASS] B5  功能 w=4 (gate)  松瓦开裂 / 复位 / 重生重置
+       break on tick 24, restore on tick 204, respawn resets the tile
+[PASS] B6  功能 w=4 (gate)  信件 / 检查点 / 得分 / BEST
+       letters +100 unique/sorted, 3-letter count, checkpoint once, best monotonic (600)
+[PASS] B7  功能 w=5 (gate)  受伤 / 重生 / 无敌帧 / 结束
+       fall/crow respawn, invuln 10->tick11/45 budget, gameover on last heart (both causes), restart keeps best
+[PASS] B8  功能 w=5 (gate)  过关 / 奖励 / 连关 / 胜利
+       partial/perfect bonus, 90-tick intermission, skip, victory@96 (score 3300 / 766 ticks), full run 1086 ticks / 3300 / 816
+[PASS] B9  功能 w=3 (item)  暂停 / 重开 / 输入守卫
+       idle guards, pause freeze/resume, start/jump resume, restart resets (best kept)
+[PASS] B10 定量 w=5 (gate)  独立 oracle 账本 + 确定性
+       oracle: 10 scenarios / 49 events, 0 differences; 2 pages identical; restart replay identical (231 ticks)
+[PASS] C1  定量 w=4 (item)  换 config：规则与物理跟随
+       alt config applied: hearts 2, run 150, jump +61px, spring +140px, scores 250/700/450, intermission 30, crumble 12/60, invuln 20, toast 40, coyote 3, buffer 2
+[PASS] C2  定量 w=4 (item)  换布局 + tokens：位置与配色跟随
+       alt layout+tokens: all 12 moved samples render at new positions and old spots are clean; alt collect/land/clear work
+[PASS] D1  功能 w=3 (item)  HUD / 遮罩 / toast / 进度同步
+       idle/playing/paused/levelclear/gameover/victory: HUD, overlay copy, meter, tracker, level list and toast match snapshots
+[PASS] D2  功能 w=3 (item)  键盘操作
+       Enter/Space/ArrowLeft/A/ArrowRight/D/P/Escape/R/M all wired to the documented actions
+[PASS] D3  功能 w=3 (item)  按钮、音效持久化与触屏
+       btn-start/pause/restart/sound + sound persistence; mobile touch left/right/jump and idle start
+[PASS] D4  视觉 w=3 (item)  桌面 / 移动端响应式布局
+       desktop 1280x720 no overflow, board 822x462 16:9, rail/sidebar in place; mobile 390x844 no overflow, board 368px, touch controls at y=372-428
+[PASS] E1  视觉 w=6 (gate)  语义配色（画布采样）
+       palette: dark sky, amber roofs, lime springs, danger crumbles, coral postboxes, violet crow, rose awning, teal courier/moving platform, paper letters, gold lit checkpoints
+[PASS] E2  视觉 w=3 (item)  状态变化渲染
+       collected letters vanish, lamp lights, cracked/broken tile states, moving platform & player track the snapshot
+[PASS] E3  视觉 w=3 (item)  渲染确定性 + 参考图资产
+       two fresh pages byte-identical (0 px, delta 0); 6 reference images + SHA256SUMS verified
+[PASS] E4  视觉 w=2 (item)  对比度 + 减弱动效 + ARIA/焦点
+       contrast: all key tokens >=4.5 on panel, text >=7 on ink, computed HUD/body/detail pass; reduced-motion + ARIA + keyboard focus verified
+[PASS] F1  定量 w=3 (item)  BEST 与音效持久化
+       best 3300 + sound off survive reload, low-score clear and restart keep best
+[PASS] F2  合规 w=3 (item)  来源 / 授权 / 指纹 / 去重
+       licences MIT + CC BY 4.0 + training/eval/rewrite clause; identify 0e65d0c9a58b…; no external URLs/Math.random; 0 identical hashes vs 41 siblings
+[PASS] F3  合规 w=3 (item)  四部分 + rubric/闸门 + 数据自洽
+       four parts + 3 rounds + 28-row rubric (100 pts, 9 gates) + data integrity (3 roofs / 9 letters / feature sets / reachability)
+[PASS] F4  合规 w=2 (item)  证据包
+       evidence: tests.txt (80 passed), 10/10 mutants, 0 duplicates, Chromium+Firefox PASS, 6 screenshots, 66 hashes, verifier verdict 98/100 (F4 settling on next run)

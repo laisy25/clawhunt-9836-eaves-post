@@ -1,0 +1,97 @@
+{
+  "task": 9836,
+  "total": 10,
+  "captured": 10,
+  "mutants": [
+    {
+      "id": "M01",
+      "check": "B6",
+      "file": "src/engine.js",
+      "desc": "letter score off by one (+101 instead of +100)",
+      "captured": true,
+      "detail": "letter score/best: got (101, 101), expected (100, 100)",
+      "seconds": 2.87
+    },
+    {
+      "id": "M02",
+      "check": "B1",
+      "file": "src/engine.js",
+      "desc": "jump press never fills the buffer (jump edge broken)",
+      "captured": true,
+      "detail": "jump event on the first tick: got ['scenario'], expected ['scenario', 'jump']",
+      "seconds": 2.83
+    },
+    {
+      "id": "M03",
+      "check": "B3",
+      "file": "src/engine.js",
+      "desc": "spring bounce only 85% of springVel",
+      "captured": true,
+      "detail": "bounce state: got (-365.5, 207, False), expected (-430, 207, False)",
+      "seconds": 2.9
+    },
+    {
+      "id": "M04",
+      "check": "B4",
+      "file": "src/engine.js",
+      "desc": "moving platform no longer carries the player",
+      "captured": true,
+      "detail": "still carried at tick 90: got 'p1', expected 'm1'",
+      "seconds": 2.86
+    },
+    {
+      "id": "M05",
+      "check": "B5",
+      "file": "src/engine.js",
+      "desc": "crumble tile breaks one tick late",
+      "captured": true,
+      "detail": "breaks on tick 24: got ('cracking', 24, 0), expected ('broken', 0, 180)",
+      "seconds": 2.92
+    },
+    {
+      "id": "M06",
+      "check": "B5",
+      "file": "src/engine.js",
+      "desc": "hurt/respawn no longer resets broken crumble tiles",
+      "captured": true,
+      "detail": "crumble resets on respawn: got ('broken', 120), expected ('intact', 0)",
+      "seconds": 3.22
+    },
+    {
+      "id": "M07",
+      "check": "B7",
+      "file": "src/engine.js",
+      "desc": "invulnerability budget ignored for crow hits",
+      "captured": true,
+      "detail": "10 invulnerable ticks honoured",
+      "seconds": 2.85
+    },
+    {
+      "id": "M08",
+      "check": "B8",
+      "file": "src/engine.js",
+      "desc": "perfect-delivery bonus never awarded",
+      "captured": true,
+      "detail": "perfect clear payload: got (True, 500, 0, 500, 800, 800), expected (True, 500, 300, 800, 1100, 1100)",
+      "seconds": 2.95
+    },
+    {
+      "id": "M09",
+      "check": "C1",
+      "file": "src/engine.js",
+      "desc": "maxRun hardcoded to 132 instead of reading config (C1 alt = 150)",
+      "captured": true,
+      "detail": "maxRun=150: got 132, expected 150.0",
+      "seconds": 3.16
+    },
+    {
+      "id": "M10",
+      "check": "C2",
+      "file": "src/render.js",
+      "desc": "moving platform always drawn at its base position (ignores layout/tick)",
+      "captured": true,
+      "detail": "alt m1 at tick 90 (188,222): got 'dark', expected 'teal'",
+      "seconds": 3.25
+    }
+  ]
+}

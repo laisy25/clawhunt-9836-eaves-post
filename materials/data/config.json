@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "title": "EAVES POST",
+  "subtitle": "檐上邮差",
+  "tickHz": 60,
+  "physics": {
+    "gravity": 900,
+    "maxFall": 520,
+    "runAccel": 900,
+    "airAccel": 600,
+    "friction": 1200,
+    "airFriction": 200,
+    "maxRun": 132,
+    "jumpVel": 280,
+    "jumpCutVel": 120,
+    "coyoteTicks": 6,
+    "jumpBufferTicks": 5,
+    "playerW": 14,
+    "playerH": 18,
+    "substeps": 2,
+    "deathY": 300,
+    "springVel": 430
+  },
+  "rules": {
+    "startingHearts": 3,
+    "invulnTicks": 45,
+    "letterScore": 100,
+    "clearBonus": 500,
+    "perfectBonus": 300,
+    "intermissionTicks": 90,
+    "toastTicks": 90,
+    "crumble": {
+      "breakTicks": 24,
+      "respawnTicks": 180
+    }
+  },
+  "storage": {
+    "bestKey": "eavesPost.best",
+    "soundKey": "eavesPost.sound"
+  }
+}
