@@ -13,7 +13,7 @@ Fingerprint = SHA-256 over `<relative path>:<sha256>\n` for every content file l
 
 - package: `clawhunt-9836-eaves-post` (task 9836)
 - content files in fingerprint: **56**
-- fingerprint: `e18c80e879b3154b69c978f8a226343df81c41b25e1e690bb25b5c1c722e2901`
+- fingerprint: `0571987fe5117393998bafa54d50a36848529a36c842fe87dca7d9c8bead70aa`
 
 ## Key hashes
 
@@ -45,7 +45,7 @@ Fingerprint = SHA-256 over `<relative path>:<sha256>\n` for every content file l
 
 ## Content files (path + sha256)
 
-- `.github/workflows/verify.yml` — `04df3b4f1f3a0242adaa7d09244e63490fee85405a7d87743cb2f0a497d78589`
+- `.github/workflows/verify.yml` — `40d9a33c4e6f3e7a2b16dd8021e57a2f479ce6481111b7de89edb5c985569c51`
 - `DESIGN_NOTES.md` — `d1ad6b182f997173d7a07ff7ee7d22c153b6ad8ef1dab65795cf94575b0e8241`
 - `README.md` — `4c6892e1072c360f08c136123bcec19b181f600339e234161e16cd31fc832133`
 - `SOURCES_AND_LICENSES.md` — `c12ec9bd0a33da6b38bc26d00044d63053a2b96eebb1a435e82e984e17ce8f19`

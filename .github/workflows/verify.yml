@@ -30,7 +30,8 @@ jobs:
         run: |
           set -o pipefail
           cd solution
-          python -m pytest -q | tee ../evidence/tests.txt
+          python -m pytest -q | tee /tmp/eaves-tests.txt
+          cp /tmp/eaves-tests.txt ../evidence/tests.txt
 
       - name: Cross-browser smoke
         shell: bash

@@ -2,7 +2,7 @@
   "package": "clawhunt-9836-eaves-post",
   "title": "EAVES POST · 檐上邮差 — 平台跳跃 Visual Coding 网页游戏（中等）",
   "task": 9836,
-  "fingerprint": "e18c80e879b3154b69c978f8a226343df81c41b25e1e690bb25b5c1c722e2901",
+  "fingerprint": "0571987fe5117393998bafa54d50a36848529a36c842fe87dca7d9c8bead70aa",
   "content_files": 56,
   "key_hashes": {
     "task/TASK.md": "199b037448e65cefa549e6e38d1e8b7ceca03cbaff96d10515113a05ae411e7e",
