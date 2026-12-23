@@ -27,7 +27,7 @@
   - paused `投递暂停 · 按 P 或 Enter 继续`
   - levelclear `雨棚街 · LETTERS 3/3 · TIME 4.2s · +800`（格式见 TASK §6.3）
   - gameover `SCORE 1200 · BEST 1600`
-  - victory `SCORE 3300 · TIME 13.6s · BEST 3300`
+  - victory `SCORE 3300 · TIME 12.8s · BEST 3300`（示例局；整轮参考计划 816 tick 时为 13.6s）
 - `btn-start`：`开始投递` / `继续投递` / `下一站` / `再来一次` / `再送一轮`；`btn-pause` 在 playing 显示 `❚❚`（`aria-label="暂停"`），paused 显示 `▶`（`aria-label="继续"`）。
 - toast：`LETTER n/3`、`CHECKPOINT SET`、`FELL · -1 HEART`、`CROW! · -1 HEART`、`PERFECT DELIVERY`、`ROOF CLEARED`；持续 90 tick；gameover/victory 清空。`toast` 显示时文本与 `snapshot.toast.text` 完全一致。
 - 列表：`level-list` 3 行（`data-level`、`data-state=current|done|todo`、`is-current`/`is-done`）；`letter-tracker` 3 枚印章（`data-letter`、`is-stamped`），容器带 `data-level`/`data-count`/`data-total`。

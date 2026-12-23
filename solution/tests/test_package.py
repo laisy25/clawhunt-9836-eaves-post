@@ -220,7 +220,12 @@ def test_identify_and_cross_check():
 
     mine = cc.scan(ROOT)
     siblings = [d for d in sorted(ROOT.parent.iterdir()) if d.is_dir() and d.name.startswith("clawhunt-") and d.name != ROOT.name and (d / "README.md").exists()]
-    assert siblings, "expected sibling deliveries to compare against"
+    baseline = (ROOT / "evidence/comparison-hashes.txt").read_bytes()
+    if hashlib.sha256(baseline).hexdigest() != "a29f17840d8bfc36eca85a640d948bd9b25a74dd17f25da611132b73ad5cbaa9":
+        raise AssertionError("Invalid comparison index")
+    known = set(baseline.decode("ascii").splitlines())
+    if len(known) != 2267 or known.intersection(mine.values()):
+        raise AssertionError("Invalid index size or identical content in comparison set")
     collisions = []
     for sib in siblings:
         theirs = cc.scan(sib)

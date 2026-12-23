@@ -52,7 +52,7 @@
 | `ref-02-playing.png` | 1280×720 | 青瓦巷中段：300 分、2/3 信、检查灯亮、玩家在第三段屋檐 |
 | `ref-03-spring.png` | 1280×720 | 雨棚街：弹簧弹起中、松瓦/风鸦/检查灯在位、100 分 |
 | `ref-04-levelclear.png` | 1280×720 | LEVEL CLEAR：雨棚街 3/3 信、4.2s、+800、`PERFECT DELIVERY` toast |
-| `ref-05-victory.png` | 1280×720 | ALL DELIVERED：3300 分、13.6s、三项全勾 |
+| `ref-05-victory.png` | 1280×720 | ALL DELIVERED：3300 分、12.8s（示例局 766 tick；整轮参考计划 816 tick / 13.6s）、三项全勾 |
 | `ref-06-mobile.png` | 390×844 @2x | 移动端单列：雨棚街弹起中、触屏 ◀ ▶ 跳 在首屏内 |
 
 参考图是「终稿视觉目标」：实现不必逐像素复刻，但**布局同构、语义元素与配色、层级与质感**要一眼对得上。视觉 token 在 `materials/design/tokens.json`；文字规格见 `materials/design/VISUAL_SPEC.md`。
@@ -312,7 +312,7 @@ window.__EAVES__ = {
   - paused：`投递暂停 · 按 P 或 Enter 继续`
   - levelclear：`${lastClear.name} · LETTERS ${letters}/${totalLetters} · TIME ${(timeTicks/60).toFixed(1)}s · +${bonus}`（例：`雨棚街 · LETTERS 3/3 · TIME 4.2s · +800`）
   - gameover：`SCORE ${score} · BEST ${best}`（例：`SCORE 1200 · BEST 1600`）
-  - victory：`SCORE ${score} · TIME ${(totalTimeTicks/60).toFixed(1)}s · BEST ${best}`（例：`SCORE 3300 · TIME 13.6s · BEST 3300`）
+  - victory：`SCORE ${score} · TIME ${(totalTimeTicks/60).toFixed(1)}s · BEST ${best}`（例：`SCORE 3300 · TIME 12.8s · BEST 3300`；整轮参考计划 816 tick 时为 13.6s）
 - `btn-start`：`开始投递`（idle）/ `继续投递`（paused）/ `下一站`（levelclear）/ `再来一次`（gameover）/ `再送一轮`（victory）；点击等价 `press('start')`。
 - `btn-pause`：`playing` 显示 `❚❚`、`aria-label="暂停"`；`paused` 显示 `▶`、`aria-label="继续"`；点击等价 `press('pause')`。
 - `btn-restart`：`aria-label="重新开始"`；点击 `press('restart')`。`btn-sound`：`aria-pressed="true|false"`、`data-sound="on|off"`、`aria-label="音效开关"`；点击切换。

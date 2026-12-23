@@ -2,7 +2,7 @@
 
 | file | what it proves | how to reproduce |
 | --- | --- | --- |
-| `tests.txt` | reference solution self-tests: **80 passed** (contract 12 / rules 38 / ui 17 / visual 9 / package 8) | `cd solution && python -m pytest -q` |
+| `tests.txt` | reference solution self-tests: **80 passed** (contract 12 / rules 36 / ui 15 / visual 9 / package 8) | `cd solution && python -m pytest -q` |
 | `verifier-reference.json` | independent verifier: **100/100, status resolved**, 28/28 checks, 9/9 gates, no failures | `python verifier/run_verifier.py --submission solution --out evidence/verifier-reference.json` |
 | `verifier-reference.txt` | human-readable per-check summary of the above | derived from the JSON by `evidence/run_all.py` |
 | `mutants.json` / `mutants.txt` | 10 semantic mutants (M01–M10), **10/10 captured** by their expected checks | `python verifier/mutants/apply_mutants.py --out evidence/mutants.json --txt evidence/mutants.txt` |

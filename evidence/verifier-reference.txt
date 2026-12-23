@@ -1,8 +1,8 @@
 EAVES POST verifier — reference solution (ClawHunt #9836)
-score: 100/100  status: resolved  gate failures: none  failed: none  (28.4s)
+score: 100/100  status: resolved  gate failures: none  failed: none  (19.7s)
 
 [PASS] A1  合规 w=3 (gate)  交付物与数据原样
-       index + 3 modules + css + 2 data files + tokens; data matches materials (33 files)
+       index + 3 modules + css + 2 data files + tokens; data matches materials (19 files)
 [PASS] A2  合规 w=3 (gate)  干净启动 / 零外网
        idle READY, 0 errors, 8 same-origin requests, no external URLs
 [PASS] A3  功能 w=3 (item)  testid 清单与桌面可见性
@@ -52,8 +52,8 @@ score: 100/100  status: resolved  gate failures: none  failed: none  (28.4s)
 [PASS] F1  定量 w=3 (item)  BEST 与音效持久化
        best 3300 + sound off survive reload, low-score clear and restart keep best
 [PASS] F2  合规 w=3 (item)  来源 / 授权 / 指纹 / 去重
-       licences MIT + CC BY 4.0 + training/eval/rewrite clause; identify 0e65d0c9a58b…; no external URLs/Math.random; 0 identical hashes vs 41 siblings
+       licences MIT + CC BY 4.0 + training/eval/rewrite clause; identify 4bf8a8ecd040…; no external URLs/Math.random; no exact content matches in 41 archived comparisons plus 0 local siblings
 [PASS] F3  合规 w=3 (item)  四部分 + rubric/闸门 + 数据自洽
        four parts + 3 rounds + 28-row rubric (100 pts, 9 gates) + data integrity (3 roofs / 9 letters / feature sets / reachability)
 [PASS] F4  合规 w=2 (item)  证据包
-       evidence: tests.txt (80 passed), 10/10 mutants, 0 duplicates, Chromium+Firefox PASS, 6 screenshots, 66 hashes, verifier verdict 98/100 (F4 settling on next run)
+       evidence: tests.txt (80 passed), 10/10 mutants, 0 duplicates, Chromium+Firefox PASS, 6 screenshots, 68 hashes, verifier verdict 100/100 resolved

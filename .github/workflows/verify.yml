@@ -1,0 +1,88 @@
+name: EAVES POST verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r solution/requirements.txt
+          python -m playwright install --with-deps chromium firefox
+
+      - name: Run reference tests
+        shell: bash
+        run: |
+          set -o pipefail
+          cd solution
+          python -m pytest -q | tee ../evidence/tests.txt
+
+      - name: Cross-browser smoke
+        shell: bash
+        run: |
+          set -o pipefail
+          python verifier/cross_browser_smoke.py | tee evidence/cross-browser.txt
+
+      - name: Mutation checks
+        run: |
+          python verifier/mutants/apply_mutants.py --out evidence/mutants.json --txt evidence/mutants.txt
+
+      - name: Independent verifier (bootstrap)
+        run: |
+          python verifier/run_verifier.py --submission solution --out evidence/verifier-reference.json || true
+
+      - name: Independent verifier (settle)
+        run: |
+          python verifier/run_verifier.py --submission solution --out evidence/verifier-reference.json
+
+      - name: Write human-readable verifier summary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          ev = Path("evidence")
+          verdict = json.loads((ev / "verifier-reference.json").read_text(encoding="utf-8"))
+          lines = [
+              "EAVES POST verifier — reference solution (ClawHunt #9836)",
+              f"score: {verdict['score']}/{verdict['max_score']}  status: {verdict['status']}  "
+              f"gate failures: {verdict['gate_failures'] or 'none'}  failed: {verdict['failed_checks'] or 'none'}  "
+              f"({verdict['seconds']}s)",
+              "",
+          ]
+          for item in verdict["checks"]:
+              mark = "PASS" if item["pass"] else "FAIL"
+              lines.append(
+                  f"[{mark}] {item['id']:<3} {item['group']} w={item['weight']} "
+                  f"({'gate' if item['blocking'] else 'item'})  {item['title']}"
+              )
+              lines.append(f"       {item['detail']}")
+          (ev / "verifier-reference.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+          PY
+
+      - name: Upload current evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-current
+          path: |
+            evidence/tests.txt
+            evidence/cross-browser.txt
+            evidence/verifier-reference.json
+            evidence/verifier-reference.txt
+            evidence/mutants.json
+            evidence/mutants.txt

@@ -9,7 +9,7 @@
 | `design/tokens.json` | 20 语义色 + 字体 + 圆角 | 原样复制到提交根 `design/tokens.json`；`C2` 会替换它 |
 | `design/VISUAL_SPEC.md` | 视觉规格：色义、画布场景层次、采样锚点、三栏/单列布局、遮罩/toast、参考图场景 | 与参考图配套阅读 |
 | `reference/ref-01..06-*.png` | 6 张参考图：idle / playing / spring / levelclear / victory / mobile | 1280×720 ×5 + 780×1688（390×844@2x）×1 |
-| `render_reference.py` | 参考图渲染与复跑脚本：`--check` 重新渲染并对比哈希/容差 | 需要 Python 3 + Playwright + Pillow + Chromium；服务 `solution/` |
+| `render_reference.py` | 仅供出题方在完整仓库中复核，依赖同级 solution/，解题者无需运行。参考图渲染与复跑脚本：`--check` 重新渲染并对比哈希/容差 | 需要 Python 3 + Playwright + Pillow + Chromium；服务 `solution/` |
 | `SHA256SUMS` | 素材哈希清单（数据/token/规格/渲染脚本/6 张参考图） | `sha256sum -c` 或 Python 校验 |
 
 ## 使用顺序

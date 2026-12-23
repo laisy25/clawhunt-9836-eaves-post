@@ -219,7 +219,8 @@ def test_reduced_motion_aria_and_focus(open_page):
     page.locator('[data-testid="btn-pause"]').focus()
     assert page.evaluate("() => document.activeElement && document.activeElement.dataset.testid") == "btn-pause"
     page.keyboard.press("Space")
-    # Space on the focused pause button clicks it instead of jumping; either way it is reachable
+    s = h.snap(page)
+    assert s["phase"] == "paused", "Space on the focused pause button must activate it"
     assert page.evaluate("() => document.activeElement && document.activeElement.dataset.testid") == "btn-pause"
 
 

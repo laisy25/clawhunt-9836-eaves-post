@@ -229,6 +229,21 @@ def test_buttons_pause_restart_start(open_page):
     assert s["phase"] == "playing" and s["tick"] == 0 and s["levelIndex"] == 0
     assert s["events"][0]["type"] == "restart"
     assert h.visible(page, "overlay") is False
+    # Focused buttons keep their native Enter/Space activation.
+    page.locator('[data-testid="btn-pause"]').focus()
+    page.keyboard.press("Enter")
+    assert h.snap(page)["phase"] == "paused"
+    page.keyboard.press("Space")
+    assert h.snap(page)["phase"] == "playing"
+    page.locator('[data-testid="btn-sound"]').focus()
+    sound_before = h.snap(page)["soundOn"]
+    page.keyboard.press("Space")
+    assert h.snap(page)["soundOn"] is not sound_before
+    page.locator('[data-testid="btn-restart"]').focus()
+    h.load(page, {"score": 100, "letters": ["L1"]})
+    page.keyboard.press("Space")
+    s = h.snap(page)
+    assert s["phase"] == "playing" and s["score"] == 0 and s["events"][0]["type"] == "restart"
 
 
 def test_keyboard_controls(open_page):

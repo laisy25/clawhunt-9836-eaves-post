@@ -326,7 +326,14 @@ function bindEvents() {
       default: return null;
     }
   };
+  const buttonActivation = (e) => {
+    const target = e.target;
+    const onButton = target && typeof target.closest === 'function' && target.closest('button');
+    return !!onButton && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar');
+  };
   window.addEventListener('keydown', (e) => {
+    // Enter/Space on a focused <button> must use the browser's native click.
+    if (buttonActivation(e)) return;
     const action = keyAction(e);
     if (!action) return;
     const scrolling = ['ArrowLeft', 'ArrowRight', 'ArrowUp', ' '].includes(e.key);
@@ -337,6 +344,7 @@ function bindEvents() {
     sync();
   });
   window.addEventListener('keyup', (e) => {
+    if (buttonActivation(e)) return;
     const action = keyAction(e);
     if (!action) return;
     if (action === 'left' || action === 'right' || action === 'jump') {

@@ -13,6 +13,7 @@ import argparse
 import json
 import shutil
 import subprocess
+import os
 import sys
 import tempfile
 import time
@@ -114,7 +115,7 @@ def main():
             cmd = [sys.executable, str(VERIFIER / "run_verifier.py"), "--submission", str(work), "--only", spec["check"], "--out", str(out_json)]
             if spec["check"] not in ("C1", "C2"):
                 cmd.append("--no-custom")
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+            proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=dict(os.environ, PYTHONIOENCODING="utf-8"), timeout=300)
             detail = ""
             captured = False
             if out_json.is_file():

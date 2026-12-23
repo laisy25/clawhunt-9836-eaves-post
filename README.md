@@ -116,7 +116,7 @@ clawhunt-9836/
 | 2. 参考成品能在干净环境启动运行，与原始需求逐条对应，达可交付水准 | 零构建/零外网/零运行时依赖；`python -m http.server` 即玩；R1–R3 需求逐条落到测试与检查（跑跳/土狼/缓冲/单向棚/弹簧/移台/松瓦/风鸦/检查灯/三站/间幕/胜利/BEST）；`verifier` 100/100 · resolved；整轮 1086 tick 实跑 | `evidence/verifier-reference.json`（100/100）、`evidence/tests.txt`（80 passed） |
 | 3. rubric 对视觉、功能、定量结果各有可判定（是/否）的达标条件 | `docs/RUBRIC.md` 28 条全是否二值（视觉 17 / 功能 53 / 定量 16 / 合规 14），每条给「是：…；否：…」、检查 id、反例；9 闸门 | `evidence/verifier-reference.json`、`evidence/mutants.json`（10/10 捕获） |
 | 4. 附素材来源与授权说明（覆盖训练并允许改写） | `SOURCES_AND_LICENSES.md` 覆盖训练/评测/改写、MIT + CC BY 4.0 + 原创/零第三方；`LICENSE`/`LICENSE-DOCS.md`/`identify.py`；全原创/合成、零真实数据/凭证 | 文档 + `identify.py` 指纹 + `evidence/cross-check.txt` |
-| 5. 属指定场景与题型，不与其他单重复 | 全工作区唯一「平台跳跃」题；玩法/主题/数据/视觉/代码/素材与 `#10047`（贪吃蛇）、`#10014`（塔防）、`#11300`（弹球）等同批交付 0 相同内容哈希 | `evidence/cross-check.txt`（0）、`DESIGN_NOTES.md` §6 |
+| 5. 属指定场景与题型，不与其他单重复 | 在已核对的 41 个同批工程及指定文件范围内，与 `#10047`（贪吃蛇）、`#10014`（塔防）、`#11300`（弹球）等同批交付 0 相同内容哈希 | `evidence/cross-check.txt`（0）、`DESIGN_NOTES.md` §6 |
 
 ## 结果摘要（参考解实测）
 
@@ -148,3 +148,7 @@ clawhunt-9836/
 ---
 
 *ClawHunt #9836 · EAVES POST · 檐上邮差 · 平台跳跃 · 中等 · 2026-12*
+
+## 独立检出复验
+
+文本固定用 LF 检出。离线查重通过 `evidence/comparison-hashes.txt` 对照原查重报告所列 41 个工程的 2267 个去重内容哈希（包括文本 LF 版本），不需要取得其他订单源码。存在同级工程时仍进行额外比对。该检查限于所列样本按 `solution/tests/cross_check.py` 筛选的文件，不能证明全平台选题或语义无重复。
