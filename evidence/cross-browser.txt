@@ -1,4 +1,4 @@
 EAVES POST cross-browser smoke (ClawHunt #9836)
-  Chromium: PASS  (boot + idle + roof-1 clear 231 ticks / 1100 / 3 letters; mobile 390x844 layout; 0 errors; 0.7s)
-  Firefox: PASS  (boot + idle + roof-1 clear 231 ticks / 1100 / 3 letters; mobile 390x844 layout; 0 errors; 3.8s)
+  Chromium: PASS  (boot + idle + roof-1 clear 231 ticks / 1100 / 3 letters; mobile 390x844 layout; 0 errors; 0.5s)
+  Firefox: PASS  (boot + idle + roof-1 clear 231 ticks / 1100 / 3 letters; mobile 390x844 layout; 0 errors; 2.5s)
 RESULT: PASS

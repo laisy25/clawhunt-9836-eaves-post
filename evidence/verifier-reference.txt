@@ -1,5 +1,5 @@
 EAVES POST verifier — reference solution (ClawHunt #9836)
-score: 100/100  status: resolved  gate failures: none  failed: none  (19.4s)
+score: 100/100  status: resolved  gate failures: none  failed: none  (14.5s)
 
 [PASS] A1  合规 w=3 (gate)  交付物与数据原样
        index + 3 modules + css + 2 data files + tokens; data matches materials (31 files)
@@ -38,7 +38,7 @@ score: 100/100  status: resolved  gate failures: none  failed: none  (19.4s)
 [PASS] D2  功能 w=3 (item)  键盘操作
        Enter/Space/ArrowLeft/A/ArrowRight/D/P/Escape/R/M all wired to the documented actions
 [PASS] D3  功能 w=3 (item)  按钮、音效持久化与触屏
-       btn-start/pause/restart/sound + sound persistence; mobile touch left/right/jump and idle start
+       btn-start/pause/restart/sound + sound persistence + pointer focus release; mobile touch left/right/jump and idle start
 [PASS] D4  视觉 w=3 (item)  桌面 / 移动端响应式布局
        desktop 1280x720 no overflow, board 822x462 16:9, rail/sidebar in place; mobile 390x844 no overflow, board 368px, touch controls at y=370-426
 [PASS] E1  视觉 w=6 (gate)  语义配色（画布采样）
@@ -52,7 +52,7 @@ score: 100/100  status: resolved  gate failures: none  failed: none  (19.4s)
 [PASS] F1  定量 w=3 (item)  BEST 与音效持久化
        best 3300 + sound off survive reload, low-score clear and restart keep best
 [PASS] F2  合规 w=3 (item)  来源 / 授权 / 指纹 / 去重
-       licences MIT + CC BY 4.0 + training/eval/rewrite clause; identify 0571987fe511…; no external URLs/Math.random; no exact content matches in 41 archived comparisons plus 0 local siblings
+       licences MIT + CC BY 4.0 + training/eval/rewrite clause; identify c6d9ca54dedf…; no external URLs/Math.random; no exact content matches in 41 archived comparisons plus 0 local siblings
 [PASS] F3  合规 w=3 (item)  四部分 + rubric/闸门 + 数据自洽
        four parts + 3 rounds + 28-row rubric (100 pts, 9 gates) + data integrity (3 roofs / 9 letters / feature sets / reachability)
 [PASS] F4  合规 w=2 (item)  证据包

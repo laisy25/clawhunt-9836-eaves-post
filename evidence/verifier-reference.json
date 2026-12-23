@@ -10,7 +10,7 @@
   "gate_failures": [],
   "blocking_failures": [],
   "failed_checks": [],
-  "seconds": 19.4,
+  "seconds": 14.5,
   "groups": {
     "合规": {
       "score": 14,
@@ -52,7 +52,7 @@
       "blocking": true,
       "pass": true,
       "detail": "idle READY, 0 errors, 8 same-origin requests, no external URLs",
-      "seconds": 0.5
+      "seconds": 0.47
     },
     {
       "id": "A3",
@@ -62,7 +62,7 @@
       "blocking": false,
       "pass": true,
       "detail": "30 unique testids; 25 desktop-visible; touch+toast hidden",
-      "seconds": 0.2
+      "seconds": 0.15
     },
     {
       "id": "A4",
@@ -72,7 +72,7 @@
       "blocking": false,
       "pass": true,
       "detail": "30 snapshot fields + 20 --c-* tokens match",
-      "seconds": 0.18
+      "seconds": 0.15
     },
     {
       "id": "B1",
@@ -82,7 +82,7 @@
       "blocking": false,
       "pass": true,
       "detail": "run/jump/tap/cut/coyote 6/jump-buffer 5/one-way: all exact (rise full 41.3px, tap 11.4px)",
-      "seconds": 2.15
+      "seconds": 1.31
     },
     {
       "id": "B2",
@@ -92,7 +92,7 @@
       "blocking": true,
       "pass": true,
       "detail": "1086 ticks full run: 0 violations (max |vx|=132.0, max |vy|=430.0, 413 grounded ticks)",
-      "seconds": 0.71
+      "seconds": 0.43
     },
     {
       "id": "B3",
@@ -102,7 +102,7 @@
       "blocking": false,
       "pass": true,
       "detail": "spring vy=-430, rise=99.2px, lands on p3; pad triggered by running",
-      "seconds": 0.55
+      "seconds": 0.33
     },
     {
       "id": "B4",
@@ -112,7 +112,7 @@
       "blocking": false,
       "pass": true,
       "detail": "m1 carries player 150->202->190.4->150 on schedule; jump off at tick 51",
-      "seconds": 0.25
+      "seconds": 0.2
     },
     {
       "id": "B5",
@@ -122,7 +122,7 @@
       "blocking": true,
       "pass": true,
       "detail": "break on tick 24, restore on tick 204, respawn resets the tile",
-      "seconds": 0.69
+      "seconds": 0.45
     },
     {
       "id": "B6",
@@ -132,7 +132,7 @@
       "blocking": true,
       "pass": true,
       "detail": "letters +100 unique/sorted, 3-letter count, checkpoint once, best monotonic (600)",
-      "seconds": 0.38
+      "seconds": 0.23
     },
     {
       "id": "B7",
@@ -142,7 +142,7 @@
       "blocking": true,
       "pass": true,
       "detail": "fall/crow respawn, invuln 10->tick11/45 budget, gameover on last heart (both causes), restart keeps best",
-      "seconds": 0.34
+      "seconds": 0.23
     },
     {
       "id": "B8",
@@ -152,7 +152,7 @@
       "blocking": true,
       "pass": true,
       "detail": "partial/perfect bonus, 90-tick intermission, skip, victory@96 (score 3300 / 766 ticks), full run 1086 ticks / 3300 / 816",
-      "seconds": 0.82
+      "seconds": 0.48
     },
     {
       "id": "B9",
@@ -162,7 +162,7 @@
       "blocking": false,
       "pass": true,
       "detail": "idle guards, pause freeze/resume, start/jump resume, restart resets (best kept)",
-      "seconds": 0.38
+      "seconds": 0.24
     },
     {
       "id": "B10",
@@ -172,7 +172,7 @@
       "blocking": true,
       "pass": true,
       "detail": "oracle: 10 scenarios / 49 events, 0 differences; 2 pages identical; restart replay identical (231 ticks)",
-      "seconds": 2.11
+      "seconds": 1.33
     },
     {
       "id": "C1",
@@ -182,7 +182,7 @@
       "blocking": false,
       "pass": true,
       "detail": "alt config applied: hearts 2, run 150, jump +61px, spring +140px, scores 250/700/450, intermission 30, crumble 12/60, invuln 20, toast 40, coyote 3, buffer 2",
-      "seconds": 2.33
+      "seconds": 1.5
     },
     {
       "id": "C2",
@@ -192,7 +192,7 @@
       "blocking": false,
       "pass": true,
       "detail": "alt layout+tokens: all 12 moved samples render at new positions and old spots are clean; alt collect/land/clear work",
-      "seconds": 0.3
+      "seconds": 0.24
     },
     {
       "id": "D1",
@@ -202,7 +202,7 @@
       "blocking": false,
       "pass": true,
       "detail": "idle/playing/paused/levelclear/gameover/victory: HUD, overlay copy, meter, tracker, level list and toast match snapshots",
-      "seconds": 0.89
+      "seconds": 0.54
     },
     {
       "id": "D2",
@@ -212,7 +212,7 @@
       "blocking": false,
       "pass": true,
       "detail": "Enter/Space/ArrowLeft/A/ArrowRight/D/P/Escape/R/M all wired to the documented actions",
-      "seconds": 0.39
+      "seconds": 0.26
     },
     {
       "id": "D3",
@@ -221,8 +221,8 @@
       "weight": 3,
       "blocking": false,
       "pass": true,
-      "detail": "btn-start/pause/restart/sound + sound persistence; mobile touch left/right/jump and idle start",
-      "seconds": 0.88
+      "detail": "btn-start/pause/restart/sound + sound persistence + pointer focus release; mobile touch left/right/jump and idle start",
+      "seconds": 1.13
     },
     {
       "id": "D4",
@@ -232,7 +232,7 @@
       "blocking": false,
       "pass": true,
       "detail": "desktop 1280x720 no overflow, board 822x462 16:9, rail/sidebar in place; mobile 390x844 no overflow, board 368px, touch controls at y=370-426",
-      "seconds": 0.36
+      "seconds": 0.26
     },
     {
       "id": "E1",
@@ -242,7 +242,7 @@
       "blocking": true,
       "pass": true,
       "detail": "palette: dark sky, amber roofs, lime springs, danger crumbles, coral postboxes, violet crow, rose awning, teal courier/moving platform, paper letters, gold lit checkpoints",
-      "seconds": 0.27
+      "seconds": 0.18
     },
     {
       "id": "E2",
@@ -252,7 +252,7 @@
       "blocking": false,
       "pass": true,
       "detail": "collected letters vanish, lamp lights, cracked/broken tile states, moving platform & player track the snapshot",
-      "seconds": 0.28
+      "seconds": 0.19
     },
     {
       "id": "E3",
@@ -262,7 +262,7 @@
       "blocking": false,
       "pass": true,
       "detail": "two fresh pages byte-identical (0 px, delta 0); 6 reference images + SHA256SUMS verified",
-      "seconds": 1.62
+      "seconds": 1.45
     },
     {
       "id": "E4",
@@ -272,7 +272,7 @@
       "blocking": false,
       "pass": true,
       "detail": "contrast: all key tokens >=4.5 on panel, text >=7 on ink, computed HUD/body/detail pass; reduced-motion + ARIA + keyboard Enter/Space focus verified",
-      "seconds": 0.32
+      "seconds": 0.25
     },
     {
       "id": "F1",
@@ -282,7 +282,7 @@
       "blocking": false,
       "pass": true,
       "detail": "best 3300 + sound off survive reload, low-score clear and restart keep best",
-      "seconds": 0.85
+      "seconds": 0.82
     },
     {
       "id": "F2",
@@ -291,8 +291,8 @@
       "weight": 3,
       "blocking": false,
       "pass": true,
-      "detail": "licences MIT + CC BY 4.0 + training/eval/rewrite clause; identify 0571987fe511…; no external URLs/Math.random; no exact content matches in 41 archived comparisons plus 0 local siblings",
-      "seconds": 0.1
+      "detail": "licences MIT + CC BY 4.0 + training/eval/rewrite clause; identify c6d9ca54dedf…; no external URLs/Math.random; no exact content matches in 41 archived comparisons plus 0 local siblings",
+      "seconds": 0.07
     },
     {
       "id": "F3",
@@ -312,7 +312,7 @@
       "blocking": false,
       "pass": true,
       "detail": "evidence: tests.txt (80 passed), 10/10 mutants, 0 duplicates, Chromium+Firefox PASS, 6 screenshots, 68 hashes, verifier verdict 100/100 resolved",
-      "seconds": 0.01
+      "seconds": 0.0
     }
   ]
 }
