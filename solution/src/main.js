@@ -70,6 +70,16 @@ function applyTokens(t) {
   if (t.fontMono) root.style.setProperty('--font-mono', t.fontMono);
 }
 
+function applyRuleNotes() {
+  const { letterScore, perfectBonus } = config.rules;
+  const rail = document.querySelector('.rail-note');
+  if (rail) {
+    rail.textContent = `一封信 +${letterScore}；三封全收过关触发「完美投递」+${perfectBonus}。掉下屋檐或被风鸦撞到会失去一颗心，回到最近亮起的检查灯。`;
+  }
+  const panel = document.querySelector('.panel-note');
+  if (panel) panel.textContent = `每封 +${letterScore}；三封全收过关 +${perfectBonus} 完美奖励。`;
+}
+
 function applyMotionPreference() {
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   const set = () => { document.documentElement.dataset.motion = mq.matches ? 'reduced' : 'full'; };
@@ -358,10 +368,18 @@ function bindEvents() {
     if (changed) sync();
   });
 
-  els.btnStart.addEventListener('click', () => press('start'));
-  els.btnPause.addEventListener('click', () => press('pause'));
-  els.btnRestart.addEventListener('click', () => press('restart'));
-  els.btnSound.addEventListener('click', () => toggleSound());
+  const bindButton = (el, handler) => {
+    el.addEventListener('click', (e) => {
+      handler(e);
+      // Pointer clicks must not leave focus on a persistent HUD button: Space
+      // is the jump key and must reach the engine after mouse/touch use.
+      if (e.detail > 0) el.blur();
+    });
+  };
+  bindButton(els.btnStart, () => press('start'));
+  bindButton(els.btnPause, () => press('pause'));
+  bindButton(els.btnRestart, () => press('restart'));
+  bindButton(els.btnSound, () => toggleSound());
 
   bindHold(els.touchLeft, 'left');
   bindHold(els.touchRight, 'right');
@@ -399,6 +417,7 @@ async function boot() {
   config = c;
   levelsData = l;
   tokens = t;
+  applyRuleNotes();
   applyTokens(tokens);
   applyMotionPreference();
 

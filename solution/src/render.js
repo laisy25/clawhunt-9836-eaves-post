@@ -289,7 +289,7 @@ function drawMoving(ctx, m, C) {
   ctx.fill();
 }
 
-function drawCrumble(ctx, c, st, C) {
+function drawCrumble(ctx, c, st, C, breakTicks) {
   if (st && st.state === 'broken') {
     ctx.save();
     ctx.setLineDash([3, 3]);
@@ -311,7 +311,7 @@ function drawCrumble(ctx, c, st, C) {
   ctx.fillStyle = rgba(C.paper, 0.7);
   rr(ctx, c.x + 2, c.y + 0.7, c.w - 4, 1.2, 0.6);
   ctx.fill();
-  const heat = st ? Math.min(1, st.timer / 24) : 0;
+  const heat = st ? Math.min(1, st.timer / Math.max(1, breakTicks)) : 0;
   ctx.strokeStyle = rgba(heat > 0 ? C.amberBright : C.danger, 0.9);
   ctx.lineWidth = 1 + heat * 0.9;
   ctx.beginPath();
@@ -649,7 +649,7 @@ export function drawScene(ctx, snap, config, levels, tokens) {
     const k = u < 0.5 ? u * 2 : 2 - u * 2;
     drawMoving(ctx, { id: m.id, x: m.x + m.dx * k, y: m.y + m.dy * k, w: m.w, h: m.h }, C);
   }
-  for (const c of level.crumbles) drawCrumble(ctx, c, crumbleMap[c.id], C);
+  for (const c of level.crumbles) drawCrumble(ctx, c, crumbleMap[c.id], C, config.rules.crumble.breakTicks);
   for (const s of level.springs) drawSpring(ctx, s, C, snap.tick);
   level.letters.forEach((l, i) => {
     if (!snap.letters.includes(l.id)) drawLetter(ctx, l, i, C, snap.tick);

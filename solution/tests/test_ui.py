@@ -36,6 +36,10 @@ def test_idle_hud_and_overlay_copy(open_page):
     assert not h.visible(page, "toast")
     assert h.attr(page, "btn-sound", "aria-pressed") == "true"
     assert h.attr(page, "btn-pause", "aria-label") == "暂停"
+    rail = page.locator(".rail-note").inner_text()
+    panel = page.locator(".panel-note").inner_text()
+    assert "+100" in rail and "+300" in rail
+    assert "+100" in panel and "+300" in panel
 
 
 def test_start_button_starts_game_and_hides_overlay(open_page):
@@ -218,7 +222,12 @@ def test_level_list_and_letter_tracker(open_page):
 def test_buttons_pause_restart_start(open_page):
     page = open_page()
     page.locator('[data-testid="btn-start"]').click()
-    h.step(page, 20)
+    # A pointer click must not leave Space captured by the start button.
+    page.keyboard.press("Space")
+    h.step(page, 1)
+    s = h.snap(page)
+    assert [e["type"] for e in s["events"]].count("jump") == 1
+    h.step(page, 19)
     assert h.snap(page)["tick"] == 20
     page.locator('[data-testid="btn-pause"]').click()
     assert h.snap(page)["phase"] == "paused"
@@ -244,6 +253,24 @@ def test_buttons_pause_restart_start(open_page):
     page.keyboard.press("Space")
     s = h.snap(page)
     assert s["phase"] == "playing" and s["score"] == 0 and s["events"][0]["type"] == "restart"
+    # Pointer-clicks on HUD buttons must blur them, so Space stays a jump key.
+    page.locator('[data-testid="btn-restart"]').click()
+    page.keyboard.press("Space")
+    h.step(page, 1)
+    assert [e["type"] for e in h.snap(page)["events"]].count("jump") == 1
+    h.load(page, {"level": 0})
+    page.locator('[data-testid="btn-sound"]').click()
+    page.keyboard.press("Space")
+    h.step(page, 1)
+    assert [e["type"] for e in h.snap(page)["events"]].count("jump") == 1
+    h.load(page, {"level": 0})
+    page.locator('[data-testid="btn-pause"]').click()
+    assert h.snap(page)["phase"] == "paused"
+    page.locator('[data-testid="btn-pause"]').click()
+    assert h.snap(page)["phase"] == "playing"
+    page.keyboard.press("Space")
+    h.step(page, 1)
+    assert [e["type"] for e in h.snap(page)["events"]].count("jump") == 1
 
 
 def test_keyboard_controls(open_page):

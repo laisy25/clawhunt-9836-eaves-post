@@ -375,7 +375,7 @@ python verifier/run_verifier.py --submission solution --out evidence/verifier-re
 - 不请求外网；不引入打包器/框架/第三方素材/音频文件；不依赖构建步骤；字体只用系统字体栈。
 - 不为验收写死输出：`snapshot()`、画布、DOM 必须来自同一份真实状态；`press/release/stepTicks/loadScenario` 必须走真实规则路径；不伪造事件或跳过物理。
 - 不破坏「干净环境」：换一台装有 Python 3 与 Chromium 的机器，`python -m http.server` 后即可运行。
-- 不提交真实个人数据/凭证/无权素材；素材来源与授权见 `docs/SOURCES_AND_LICENSES.md`（仓库根 `SOURCES_AND_LICENSES.md`）。
+- 不提交真实个人数据/凭证/无权素材；素材来源与授权见仓库根 `SOURCES_AND_LICENSES.md`。
 
 ## 9. 你可以使用的输入素材
 

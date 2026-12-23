@@ -1160,6 +1160,16 @@ def check_C1(ctx):
     s = snap(page)
     eq((s["maxHearts"], s["hearts"]), (2, 2), "startingHearts=2")
     eq(text(page, "hud-hearts"), "♥♥", "hearts HUD follows startingHearts")
+    rail_note = page.locator(".rail-note").inner_text()
+    panel_note = page.locator(".panel-note").inner_text()
+    expect(
+        f"+{R['letterScore']}" in rail_note and f"+{R['perfectBonus']}" in rail_note,
+        f"rail reward note must follow config_alt: {rail_note}",
+    )
+    expect(
+        f"+{R['letterScore']}" in panel_note and f"+{R['perfectBonus']}" in panel_note,
+        f"panel reward note must follow config_alt: {panel_note}",
+    )
     start_game(page)
     press(page, "right")
     step(page, 12)
@@ -1459,6 +1469,9 @@ def check_D3(ctx):
     s = snap(page)
     expect(s["phase"] == "playing" and s["tick"] == 0, "btn-start starts")
     expect(not visible(page, "overlay"), "overlay hides after start")
+    page.keyboard.press("Space")
+    step(page, 1)
+    expect(ev_types(snap(page)).count("jump") == 1, "Space jumps after pointer click on btn-start")
     step(page, 20)
     page.locator('[data-testid="btn-pause"]').click()
     expect(snap(page)["phase"] == "paused", "btn-pause pauses")
@@ -1467,6 +1480,9 @@ def check_D3(ctx):
     page.locator('[data-testid="btn-restart"]').click()
     s = snap(page)
     expect(s["phase"] == "playing" and s["tick"] == 0 and s["events"][0]["type"] == "restart", "btn-restart restarts")
+    page.keyboard.press("Space")
+    step(page, 1)
+    expect(ev_types(snap(page)).count("jump") == 1, "Space jumps after pointer click on btn-restart")
     page.locator('[data-testid="btn-sound"]').click()
     s = snap(page)
     expect(s["soundOn"] is False and attr(page, "btn-sound", "aria-pressed") == "false", "btn-sound toggles off")
@@ -1475,6 +1491,22 @@ def check_D3(ctx):
     s = snap(page)
     expect(s["soundOn"] is True and attr(page, "btn-sound", "aria-pressed") == "true", "btn-sound toggles on")
     eq(page.evaluate("() => localStorage.getItem('eavesPost.sound')"), "1", "sound key persisted on")
+
+    # Pointer-clicked HUD buttons must release focus so Space remains the jump key.
+    load(page, {"level": 0})
+    page.locator('[data-testid="btn-pause"]').click()
+    expect(snap(page)["phase"] == "paused", "btn-pause pauses for focus regression")
+    page.locator('[data-testid="btn-pause"]').click()
+    expect(snap(page)["phase"] == "playing", "btn-pause resumes for focus regression")
+    page.keyboard.press("Space")
+    step(page, 1)
+    expect(ev_types(snap(page)).count("jump") == 1, "Space jumps after pointer clicks on btn-pause")
+
+    load(page, {"level": 0})
+    page.locator('[data-testid="btn-sound"]').click()
+    page.keyboard.press("Space")
+    step(page, 1)
+    expect(ev_types(snap(page)).count("jump") == 1, "Space jumps after pointer click on btn-sound")
 
     # mobile touch controls
     m = ctx.open(viewport=(390, 844), mobile=True)
@@ -1515,7 +1547,7 @@ def check_D3(ctx):
     pointer("touch-jump", "pointerup")
     step(m, 1)
     expect(snap(m)["input"]["jump"] is False, "touch-jump releases")
-    return "btn-start/pause/restart/sound + sound persistence; mobile touch left/right/jump and idle start"
+    return "btn-start/pause/restart/sound + sound persistence + pointer focus release; mobile touch left/right/jump and idle start"
 
 
 def check_D4(ctx):

@@ -13,28 +13,28 @@ Fingerprint = SHA-256 over `<relative path>:<sha256>\n` for every content file l
 
 - package: `clawhunt-9836-eaves-post` (task 9836)
 - content files in fingerprint: **56**
-- fingerprint: `0571987fe5117393998bafa54d50a36848529a36c842fe87dca7d9c8bead70aa`
+- fingerprint: `c6d9ca54dedf0b1965c7c4c4e80e75f9517a33bf62166222022c8e38b91dc6a3`
 
 ## Key hashes
 
 | path | sha256 |
 | --- | --- |
-| `task/TASK.md` | `199b037448e65cefa549e6e38d1e8b7ceca03cbaff96d10515113a05ae411e7e` |
+| `task/TASK.md` | `77333e3521fe43c409e05dcef7c7779051553a5996e2bf4b9fde2ce0717f6815` |
 | `materials/data/levels.json` | `3b9a8806d4d86449d9cc0e801a14714c4383dd8e840971c2402999c44913f380` |
 | `materials/data/config.json` | `326c60781953133a698e2299a4095fa5fd7db4ac514443dc1716dc5931a926fc` |
 | `materials/design/tokens.json` | `5e093acde24a95111f935cde7824ab3ce45c145c6c4e12b0084a7a2c7605a4c0` |
 | `materials/design/VISUAL_SPEC.md` | `3d2d6c8810f826d37521e26fc754c86ff765cc8b6764a19a40b5cef2e5f09fc2` |
 | `materials/reference/ref-01-idle.png` | `a87b3dc7909d283b40a951e633c3b6d82e9c8c452b0ed1ac9da5608526a984ad` |
 | `materials/reference/ref-03-spring.png` | `46eb52f21a64228aada9b12d86824a86acfb6c3fedd91939cd1ac469e93e92d1` |
-| `docs/RUBRIC.md` | `91c765a382dff6cb53eba0de2d7ddce3ea82a3d04e0a9be76832270697730870` |
+| `docs/RUBRIC.md` | `50e163bf490350117176fb3e056afbcbc304785e2dec78ae58e45ca26387372e` |
 | `docs/BLOCKING_CRITERIA.md` | `01485ba31649d4a26382dfaae7fcd1aa4a2eac6fa2d18f5a4475d4e3d9b67b1e` |
 | `SOURCES_AND_LICENSES.md` | `c12ec9bd0a33da6b38bc26d00044d63053a2b96eebb1a435e82e984e17ce8f19` |
-| `solution/index.html` | `656ab72ba1bcdaaf64dc51b01972799aae297407add2f6890ae71d120e25bca9` |
+| `solution/index.html` | `6ee5efcd8144a3afdcad0c3d1bdc0c44e7b0adb1b423981cf9b2de2e71ab17f6` |
 | `solution/src/engine.js` | `3cafcf12b2af290224294ec988f788c2912c4f842bf5a70cdc3c66743c0e2b4a` |
-| `solution/src/render.js` | `7c865e381dd93e065ddaded46f765d6f28e2ff11faa96a60e6a76b5d9217d44a` |
-| `solution/src/main.js` | `6120a447efaf423c2297f2fb50e9498244e2db8a5e8f333cdff9cbfda2d336b5` |
+| `solution/src/render.js` | `9af982e82cf17449276f96ee4c86d3aa26aa423604f52bc4d077788e29aa4bc4` |
+| `solution/src/main.js` | `553858c6ba062e40a7ca31e9d6a76f076ca38edc92862c8a4b7940d351fab8bc` |
 | `verifier/oracle.py` | `08c4fd1d31a29c6aa5376dc2ad47c7e0793b8d24689693e26e06e57bf89e0f8e` |
-| `verifier/run_verifier.py` | `4cad223fc24336df7d9a6a369f873908789f831d8e8cc275d64f85f7f52ce510` |
+| `verifier/run_verifier.py` | `a224821181a4905202f1628e814d1237cd1e1751e738df65e7bf844c0003da0b` |
 | `verifier/scenarios.py` | `3c148d2e3d3e22125d7e74351daa3a6e2087b197048b7c6ea83be25ba9f10b43` |
 
 ## Platform-side comparison
@@ -50,7 +50,7 @@ Fingerprint = SHA-256 over `<relative path>:<sha256>\n` for every content file l
 - `README.md` — `4c6892e1072c360f08c136123bcec19b181f600339e234161e16cd31fc832133`
 - `SOURCES_AND_LICENSES.md` — `c12ec9bd0a33da6b38bc26d00044d63053a2b96eebb1a435e82e984e17ce8f19`
 - `docs/BLOCKING_CRITERIA.md` — `01485ba31649d4a26382dfaae7fcd1aa4a2eac6fa2d18f5a4475d4e3d9b67b1e`
-- `docs/RUBRIC.md` — `91c765a382dff6cb53eba0de2d7ddce3ea82a3d04e0a9be76832270697730870`
+- `docs/RUBRIC.md` — `50e163bf490350117176fb3e056afbcbc304785e2dec78ae58e45ca26387372e`
 - `docs/TRACEABILITY.md` — `26294cc2d5a9c0e293e933cf9dcf40c393d0cb9f3336760c47eead5a445b87de`
 - `identify.py` — `ed8cde95958fcf785cebeae018ce1ba57c51aa70041eb54bdd44e38232f874f0`
 - `materials/README.md` — `d87bc4132acce5f9022144ea244fef37d49bf6b63c30e0c5ed913ca293865009`
@@ -70,12 +70,12 @@ Fingerprint = SHA-256 over `<relative path>:<sha256>\n` for every content file l
 - `solution/data/config.json` — `326c60781953133a698e2299a4095fa5fd7db4ac514443dc1716dc5931a926fc`
 - `solution/data/levels.json` — `3b9a8806d4d86449d9cc0e801a14714c4383dd8e840971c2402999c44913f380`
 - `solution/design/tokens.json` — `5e093acde24a95111f935cde7824ab3ce45c145c6c4e12b0084a7a2c7605a4c0`
-- `solution/index.html` — `656ab72ba1bcdaaf64dc51b01972799aae297407add2f6890ae71d120e25bca9`
+- `solution/index.html` — `6ee5efcd8144a3afdcad0c3d1bdc0c44e7b0adb1b423981cf9b2de2e71ab17f6`
 - `solution/pytest.ini` — `10c635424627624b7dd84f4a8fab6ab63b4b714a01cb21933c4e0075bd496f47`
 - `solution/requirements.txt` — `a9c9a7ac3e0154818aaf000e43b2ccdfb121af2f83cb5f5dd4796895f4b2cf2e`
 - `solution/src/engine.js` — `3cafcf12b2af290224294ec988f788c2912c4f842bf5a70cdc3c66743c0e2b4a`
-- `solution/src/main.js` — `6120a447efaf423c2297f2fb50e9498244e2db8a5e8f333cdff9cbfda2d336b5`
-- `solution/src/render.js` — `7c865e381dd93e065ddaded46f765d6f28e2ff11faa96a60e6a76b5d9217d44a`
+- `solution/src/main.js` — `553858c6ba062e40a7ca31e9d6a76f076ca38edc92862c8a4b7940d351fab8bc`
+- `solution/src/render.js` — `9af982e82cf17449276f96ee4c86d3aa26aa423604f52bc4d077788e29aa4bc4`
 - `solution/styles.css` — `42db291fb8bdae4eed755b491412b540a05ffc951af6d9021f4ae5ae3eec2939`
 - `solution/tests/conftest.py` — `ba401c4a61f92e5c601909a06c85cda35666ad1a1163e071e6711eb3422497ca`
 - `solution/tests/cross_check.py` — `7fb25c3a7df533347a3451dd2f42316425363458138a261085919a6da172e5b1`
@@ -83,9 +83,9 @@ Fingerprint = SHA-256 over `<relative path>:<sha256>\n` for every content file l
 - `solution/tests/test_contract.py` — `d18759ea3ec2de681dca94975f30d04dc84e563006d4b18fddc3817f30e12da9`
 - `solution/tests/test_package.py` — `a98e3380dcfef8402f46f764b67a037a66642dd001d1c9ec87b901c7a820797b`
 - `solution/tests/test_rules.py` — `16799176d63f7af2e2e6855d1efe080904ed5fa56e4f54bd7d2525ec2934ca82`
-- `solution/tests/test_ui.py` — `e9822a2d7e2d252de3bf0275b213a2e99c406e80376ef01f48ff8b43a7e58dec`
+- `solution/tests/test_ui.py` — `a6efb957f4a8a48a83b05b3302b53e1c9362ddf0999e3659d5b4daf4a95e8a6d`
 - `solution/tests/test_visual.py` — `496a87af222253a3df92a87e35e397cf9afc263294e32949a1579f459800868e`
-- `task/TASK.md` — `199b037448e65cefa549e6e38d1e8b7ceca03cbaff96d10515113a05ae411e7e`
+- `task/TASK.md` — `77333e3521fe43c409e05dcef7c7779051553a5996e2bf4b9fde2ce0717f6815`
 - `task/feedback/round-1.md` — `f8221c719c73e52ca7d1b9e27e2da9e16f384f412d06f5bde5962cdae2e3fb3e`
 - `task/feedback/round-2.md` — `8f1d71ffd79a0ac87baed2aaa97dac1b72e26d5e42f916c95f6fa5792ad47b29`
 - `task/feedback/round-3.md` — `a370bc07cfb910400a05ba4d19b2399aa24d7cb37e763f06246336afedae010b`
@@ -99,5 +99,5 @@ Fingerprint = SHA-256 over `<relative path>:<sha256>\n` for every content file l
 - `verifier/data/tokens.json` — `5e093acde24a95111f935cde7824ab3ce45c145c6c4e12b0084a7a2c7605a4c0`
 - `verifier/mutants/apply_mutants.py` — `ab1c71285f45801d6dad01aabef6a9455b3c6000ca1262823194daff2a096d80`
 - `verifier/oracle.py` — `08c4fd1d31a29c6aa5376dc2ad47c7e0793b8d24689693e26e06e57bf89e0f8e`
-- `verifier/run_verifier.py` — `4cad223fc24336df7d9a6a369f873908789f831d8e8cc275d64f85f7f52ce510`
+- `verifier/run_verifier.py` — `a224821181a4905202f1628e814d1237cd1e1751e738df65e7bf844c0003da0b`
 - `verifier/scenarios.py` — `3c148d2e3d3e22125d7e74351daa3a6e2087b197048b7c6ea83be25ba9f10b43`
