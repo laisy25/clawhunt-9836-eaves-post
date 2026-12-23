@@ -19,7 +19,7 @@
 
 | ID | 维度 | 权重 | 闸门 | 达标条件（是/否二值） | 自动检查 | 反例 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A1 | 合规 | 3 | ✅ | 是：提交根含 `index.html`、`styles.css`、`src/engine.js`、`src/render.js`、`src/main.js`、`README.md`，且 `data/levels.json`、`data/config.json`、`design/tokens.json` 与 `materials/` 语义完全一致、源码体量达交付水准；否：任一缺失或被改动 | `A1`：逐文件存在性 + JSON 与基准逐字段比对 + 源码体量门槛 | 删掉 tokens.json、改掉起点坐标或分值、交空壳文件 |
+| A1 | 合规 | 3 | ✅ | 是：提交根含 `index.html`、`styles.css`、`src/engine.js`、`src/render.js`、`src/main.js`、`README.md`（固定文件与字节门槛见 TASK §2），且 `data/levels.json`、`data/config.json`、`design/tokens.json` 与 `materials/` 语义完全一致、源码体量达交付水准；否：任一缺失或被改动 | `A1`：逐文件存在性 + JSON 与基准逐字段比对 + 源码体量门槛 | 删掉 tokens.json、改掉起点坐标或分值、交空壳文件 |
 | A2 | 合规 | 3 | ✅ | 是：`?test=1` 启动后无 pageerror/console.error、无任何外部请求、无外链、idle 态 `overlay-title=READY` 且 280ms 后 tick 仍为 0；否：任一报错、外链或自动推进 | `A2`：监听 console/pageerror/request，检查 idle 快照与 `?test=1` 静默 | 引 CDN 字体、启动即 playing、test 模式也自动跑 |
 | A3 | 功能 | 3 | — | 是：TASK §6.1 的 30 个 `data-testid` 全部存在且唯一；桌面 idle 下 25 个指定元素可见，`touch-*` 与 `toast` 隐藏；否：缺 id、重复或可见性错误 | `A3`：批量查询 testid + 可见性矩阵 | 漏 `hud-hearts`；桌面露出触屏按钮 |
 | A4 | 功能 | 4 | — | 是：`snapshot()` 含 TASK §5.7 全部 30 字段且 idle 初值正确（phase/tick/score/best/hearts/level/goal/progress/player/events…）；20 个 `--c-*` 等于 tokens，`--font-ui` 生效；否：缺字段、初值错或 token 未注入 | `A4`：字段集合/初值核对 + `getComputedStyle` 读变量 | 少 `soundOn`；`--c-teal` 写死；idle player 不在出生点 |

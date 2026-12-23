@@ -30,10 +30,15 @@
 | 路径 | 要求 |
 | --- | --- |
 | `index.html` | 唯一入口；静态 HTTP 服务下访问 `/index.html` 即可运行 |
+| `styles.css` | 提交根的样式表；`A1` 闸门要求其存在且大于 5,000 字节 |
+| `src/engine.js` | 规则引擎模块；`A1` 闸门要求其存在且大于 8,000 字节 |
+| `src/render.js` | Canvas 渲染模块；`A1` 闸门要求其存在且大于 8,000 字节 |
+| `src/main.js` | DOM/输入/存储/音频壳与 `window.__EAVES__` 钩子；`A1` 闸门要求其存在且大于 5,000 字节 |
+| `README.md` | 构建与运行说明；`A1` 闸门要求其存在 |
 | `data/levels.json` | **原样复制** `materials/data/levels.json`（JSON 语义必须完全一致，不得改动任何字段） |
 | `data/config.json` | **原样复制** `materials/data/config.json` |
 | `design/tokens.json` | **原样复制** `materials/design/tokens.json`；页面必须让它生效（§6.5） |
-| 其余源码/样式 | 自定；建议 `src/engine.js`、`src/render.js`、`src/main.js`、`styles.css`。不得使用打包器/转译器/框架运行时/第三方库 |
+| 其余文件 | 可自定；不得使用打包器/转译器/框架运行时/第三方库 |
 
 - **零构建**：没有 npm install / build 步骤；`python -m http.server 8000` 后访问 `http://127.0.0.1:8000/index.html` 即可。
 - **零外网**：不得请求任何外部 URL（CDN、字体、图片、统计、API）；资源同源或内联；字体只用系统字体栈（参考 `design/tokens.json` 的 `font`）。
